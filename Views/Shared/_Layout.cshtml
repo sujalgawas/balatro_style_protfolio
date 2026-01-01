@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sujal Portfolio</title>
+
+
+
+    <!-- Your Custom CSS - Use ~/ to reference wwwroot -->
+    <link rel="stylesheet" href="~/css/vhs-style.css" />
+</head>
+<body>
+    <div class="main-background">
+        <video autoplay muted loop playsinline id="bg-video" poster="~/images/fallback-bg.jpg">
+            <source src="~/video/capture.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+    <div class="vhs-overlay"></div>
+
+    <!-- Background Audio -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="~/audio/balatro-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a class="navbar-brand vhs-text" href="/">"Naneinf"</a>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/Home/Projects" class="nav-link">Projects</a></li>
+                    <li><a href="/Home/Experience" class="nav-link">Experience</a></li>
+                    <li><a href="/Home/OpenSource" class="nav-link">Open Source</a></li>
+                    <li><a href="/Home/Skills" class="nav-link">Skills</a></li>
+                    <li><a href="/Home/Achievements" class="nav-link">Achievements</a></li>
+                    <li><a href="/Home/Contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="vhs-text">© 2025 - sujal_portfolio - <a href="/Home/Privacy">Privacy</a></p>
+        </div>
+    </footer>
+
+    <!-- Your Custom JS - Use ~/ to reference wwwroot -->
+    <script src="~/js/vhs-effects.js"></script>
+    <script src="~/js/balatro-cards.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

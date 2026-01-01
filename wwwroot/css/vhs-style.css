@@ -1,0 +1,1218 @@
+﻿@font-face {
+    font-family: 'Press Start 2P';
+    src: url('../fonts/m6x11.ttf') format('truetype'), url('../fonts/m6x11plus.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =================================================================
+   BALATRO COLOR SCHEME
+   ================================================================= */
+:root {
+    /* Primary Balatro Colors */
+    --balatro-red: #d32f2f; /* Hearts - warm red */
+    --balatro-orange: #ff6f3c; /* Energy accent */
+    --balatro-pink: #f48fb1; /* Desaturated pink */
+    --balatro-blue: #5c6bc0; /* Spades - grey-blue */
+    --balatro-green: #2e5339; /* Clubs - dark green */
+    --balatro-diamond: #ffb74d; /* Diamonds - shiny gold */
+    --balatro-purple: #4a148c; /* Deep purple for depth */
+    --balatro-cyan: #00acc1; /* Cool accent */
+    /* Neutrals & Backgrounds */
+    --balatro-bg-dark: #1a1a2e; /* Deep dark background */
+    --balatro-bg-card: #16213e; /* Card background */
+    --balatro-bg-light: #0f3460; /* Lighter section bg */
+    --balatro-black: #0d0d0d; /* Pure black */
+    --balatro-white: #f0f0f0; /* Off-white */
+    --balatro-grey: #4a5568; /* Neutral grey */
+    /* Special Effects */
+    --balatro-glow-red: rgba(211, 47, 47, 0.4);
+    --balatro-glow-blue: rgba(92, 107, 192, 0.4);
+    --balatro-glow-gold: rgba(255, 183, 77, 0.4);
+}
+
+/* =================================================================
+   BASE STYLES
+   ================================================================= */
+html, body {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    color: var(--balatro-white);
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    overflow-x: hidden;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+main, .section, .intro-section, .projects-section,
+.opensource-section, .contact-section, .experience-section {
+    background: transparent !important;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    min-height: 100vh;
+    padding: 80px 20px;
+}
+
+/* =================================================================
+   BACKGROUND VIDEO & OVERLAY
+   ================================================================= */
+.main-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--balatro-bg-dark) 0%, var(--balatro-purple) 100%);
+}
+
+#bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    opacity: 0.3; /* Subtle video background */
+}
+
+.vhs-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+    /* Tasteful scanline effect - very subtle */
+    .vhs-overlay::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient( 0deg, rgba(0, 0, 0, 0.05) 0px, transparent 2px, transparent 4px );
+        pointer-events: none;
+    }
+
+.noise-canvas {
+    z-index: -1 !important;
+    opacity: 0.02; /* Very subtle noise */
+    pointer-events: none;
+}
+
+/* =================================================================
+   NAVBAR - BALATRO STYLE
+   ================================================================= */
+.navbar {
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border-bottom: 3px solid var(--balatro-diamond);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px var(--balatro-glow-gold);
+}
+
+    .navbar .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+.navbar-brand {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--balatro-diamond);
+    text-shadow: 2px 2px 0px var(--balatro-red), 4px 4px 10px var(--balatro-glow-gold);
+    transition: all 0.3s ease;
+}
+
+    .navbar-brand:hover {
+        color: var(--balatro-orange);
+        text-shadow: 2px 2px 0px var(--balatro-purple), 4px 4px 15px var(--balatro-glow-red);
+    }
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--balatro-white);
+    text-decoration: none;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border: 2px solid var(--balatro-blue);
+    background: rgba(92, 107, 192, 0.1);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+    .nav-link:hover {
+        color: var(--balatro-diamond);
+        border-color: var(--balatro-diamond);
+        background: rgba(255, 183, 77, 0.2);
+        box-shadow: 0 0 15px var(--balatro-glow-gold);
+        transform: translateY(-2px);
+    }
+
+    .nav-link:active {
+        transform: translateY(0px);
+    }
+
+/* =================================================================
+   BUTTONS - BALATRO CARD STYLE
+   ================================================================= */
+.pixel-button {
+    background: linear-gradient(135deg, var(--balatro-blue) 0%, var(--balatro-purple) 100%);
+    border: 3px solid var(--balatro-diamond);
+    color: var(--balatro-white);
+    padding: 15px 30px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    box-shadow: 4px 4px 0px var(--balatro-black), 0 0 20px var(--balatro-glow-blue);
+    letter-spacing: 2px;
+}
+
+    .pixel-button:hover {
+        background: linear-gradient(135deg, var(--balatro-red) 0%, var(--balatro-orange) 100%);
+        border-color: var(--balatro-orange);
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0px var(--balatro-black), 0 0 25px var(--balatro-glow-red);
+    }
+
+    .pixel-button:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px var(--balatro-black);
+    }
+
+.btn-small {
+    padding: 8px 16px !important;
+    font-size: 9px !important;
+    border-width: 2px !important;
+    box-shadow: 3px 3px 0px var(--balatro-black) !important;
+}
+
+    .btn-small:hover {
+        box-shadow: 4px 4px 0px var(--balatro-black), 0 0 15px var(--balatro-glow-gold) !important;
+    }
+
+/* =================================================================
+   BALATRO CARDS
+   ================================================================= */
+.card-grid {
+    perspective: 1000px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    padding: 50px 20px;
+}
+
+.contributions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    perspective: 1000px;
+    padding: 40px 20px;
+}
+
+.card-separation-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 60px 40px;
+    padding: 60px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    perspective: 2000px;
+}
+
+.skill-card, .joker-card {
+    background: var(--balatro-white) !important;
+    border: 4px solid var(--balatro-black) !important;
+    border-radius: 12px;
+    aspect-ratio: 5 / 7;
+    position: relative;
+    padding: 20px 30px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 6px 6px 0px var(--balatro-black), 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    overflow: hidden;
+    color: var(--balatro-black) !important;
+}
+
+    .skill-card::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 2px solid rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+        pointer-events: none;
+    }
+
+    .skill-card:hover, .joker-card:hover {
+        transform: translateY(-8px) rotate(2deg);
+        box-shadow: 8px 8px 0px var(--balatro-black), 0 8px 30px rgba(0, 0, 0, 0.5);
+        z-index: 10;
+    }
+
+    /* Joker card side text */
+    .joker-card::before, .joker-card::after {
+        content: "★";
+        position: absolute;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 14px;
+        color: var(--balatro-diamond);
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .joker-card::before {
+        left: 10px;
+    }
+
+    .joker-card::after {
+        right: 10px;
+    }
+
+/* Card content */
+.card-icon {
+    font-size: 48px;
+    margin: 15px 0;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.card-img {
+    width: 70px;
+    height: 70px;
+    margin: 15px 0;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(255, 183, 77, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.skill-card:hover .card-img {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 15px var(--balatro-glow-gold));
+}
+
+.card-title {
+    background: linear-gradient(135deg, var(--balatro-green) 0%, var(--balatro-blue) 100%);
+    color: var(--balatro-white) !important;
+    padding: 8px 12px;
+    font-size: 11px !important;
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 10px 0 !important;
+    box-shadow: 2px 2px 0px var(--balatro-black);
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+.card-level {
+    font-size: 10px;
+    letter-spacing: 1px;
+    background: rgba(46, 83, 57, 0.15);
+    color: var(--balatro-green);
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.card-desc {
+    font-size: 9px;
+    color: var(--balatro-grey);
+    font-family: 'Courier New', monospace;
+    margin: 12px 0;
+    line-height: 1.4;
+    min-height: 40px;
+    text-align: center;
+}
+
+.card-header-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-content-scroll {
+    text-align: left;
+    padding: 0 8px;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+.card-tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+    .card-tech-grid span {
+        font-size: 10px;
+        background: var(--balatro-bg-light);
+        color: var(--balatro-cyan);
+        padding: 3px 8px;
+        border: 1px solid var(--balatro-cyan);
+        border-radius: 3px;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+.card-art-container {
+    width: 90px;
+    height: 90px;
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--balatro-grey);
+    border-radius: 8px;
+}
+
+    .card-art-container img {
+        width: 80%;
+        height: auto;
+        image-rendering: pixelated;
+    }
+
+/* =================================================================
+   CARD RARITY SYSTEM - BALATRO SUITS
+   ================================================================= */
+.rarity-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 14px;
+    font-size: 8px !important;
+    font-weight: bold;
+    text-align: center;
+    line-height: 14px;
+    color: var(--balatro-white) !important;
+    border-bottom: 2px solid var(--balatro-black);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Common - Clubs (Dark Green) */
+.common, .skill-card.common, .rarity-common {
+    border-color: var(--balatro-green) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+}
+
+    .common .rarity-tag, .rarity-common .rarity-tag {
+        background: var(--balatro-green);
+    }
+
+/* Uncommon - Spades (Grey-Blue) */
+.uncommon, .skill-card.uncommon, .rarity-uncommon {
+    border-color: var(--balatro-blue) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #e8eaf6 100%);
+}
+
+    .uncommon .rarity-tag, .rarity-uncommon .rarity-tag {
+        background: var(--balatro-blue);
+    }
+
+/* Rare - Hearts (Red) */
+.rare, .skill-card.rare, .rarity-rare {
+    border-color: var(--balatro-red) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #ffebee 100%);
+}
+
+    .rare .rarity-tag, .rarity-rare .rarity-tag {
+        background: var(--balatro-red);
+    }
+
+/* Legendary - Diamonds (Gold) */
+.legendary, .skill-card.legendary, .rarity-legendary {
+    border-color: var(--balatro-diamond) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #fff8e1 100%);
+    box-shadow: 6px 6px 0px var(--balatro-black), 0 0 25px var(--balatro-glow-gold);
+}
+
+    .legendary .rarity-tag, .rarity-legendary .rarity-tag {
+        background: var(--balatro-diamond);
+        color: var(--balatro-black) !important;
+    }
+
+/* Legendary shimmer - subtle */
+@keyframes legendary-shimmer {
+    0%, 100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.08);
+    }
+}
+
+.legendary {
+    animation: legendary-shimmer 3s ease-in-out infinite;
+}
+
+/* =================================================================
+   STATS & PROGRESS
+   ================================================================= */
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 30px 0;
+    border-bottom: 2px solid var(--balatro-diamond);
+    margin-bottom: 30px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--balatro-diamond);
+    text-shadow: 2px 2px 0px var(--balatro-red), 0 0 15px var(--balatro-glow-gold);
+    font-family: 'Press Start 2P', monospace;
+}
+
+.stat-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--balatro-cyan);
+    margin-bottom: 8px;
+}
+
+.github-stats-card {
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border: 3px solid var(--balatro-cyan);
+    border-radius: 12px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 20px var(--balatro-glow-blue);
+}
+
+    .github-stats-card::before {
+        content: "[ SYSTEM STATUS ]";
+        position: absolute;
+        top: 8px;
+        left: 15px;
+        font-size: 8px;
+        color: var(--balatro-cyan);
+        opacity: 0.6;
+        font-family: 'Press Start 2P', monospace;
+    }
+
+/* =================================================================
+   TIMELINE (EXPERIENCE)
+   ================================================================= */
+.timeline-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+}
+
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(to bottom, var(--balatro-diamond) 0%, var(--balatro-red) 50%, var(--balatro-blue) 100%);
+        transform: translateX(-50%);
+        box-shadow: 0 0 10px var(--balatro-glow-gold);
+    }
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.timeline-dot {
+    width: 20px;
+    height: 20px;
+    background: var(--balatro-diamond);
+    border: 3px solid var(--balatro-red);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--balatro-glow-gold);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.timeline-dot {
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+.experience-card {
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border: 3px solid var(--balatro-blue);
+    border-radius: 12px;
+    padding: 25px;
+    width: calc(50% - 40px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 15px var(--balatro-glow-blue);
+    position: relative; 
+    overflow: visible; 
+}
+
+    /* Hide rarity tag on experience cards by default */
+    .experience-card .rarity-tag {
+        display: none;
+    }
+
+.timeline-item:nth-child(odd) .experience-card {
+    margin-right: auto;
+}
+
+.timeline-item:nth-child(even) .experience-card {
+    margin-left: auto;
+}
+
+.experience-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 25px var(--balatro-glow-gold);
+    border-color: var(--balatro-diamond);
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.company-name {
+    font-size: 14px;
+    color: var(--balatro-diamond);
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.date-badge {
+    background: rgba(255, 183, 77, 0.2);
+    border: 2px solid var(--balatro-diamond);
+    color: var(--balatro-diamond);
+    padding: 5px 12px;
+    font-size: 8px;
+    border-radius: 4px;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.role-title {
+    color: var(--balatro-cyan);
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.experience-list {
+    color: var(--balatro-white);
+    font-size: 10px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    padding-left: 20px;
+    font-family: 'Courier New', monospace;
+}
+
+    .experience-list li {
+        margin-bottom: 8px;
+    }
+
+    .experience-list strong {
+        color: var(--balatro-orange);
+    }
+
+.skills-used {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-badge {
+    background: rgba(0, 172, 193, 0.2);
+    border: 1px solid var(--balatro-cyan);
+    color: var(--balatro-cyan);
+    padding: 4px 10px;
+    font-size: 8px;
+    border-radius: 4px;
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* =================================================================
+   ACHIEVEMENTS & CERTIFICATIONS
+   ================================================================= */
+.achievements-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.section-block {
+    margin-bottom: 80px;
+}
+
+.subsection-title {
+    font-size: 22px;
+    color: var(--balatro-diamond);
+    margin-bottom: 40px;
+    text-align: center;
+    text-shadow: 2px 2px 0px var(--balatro-red), 0 0 20px var(--balatro-glow-gold);
+    font-family: 'Press Start 2P', monospace;
+}
+
+.certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.cert-card {
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border: 3px solid var(--balatro-blue);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 15px var(--balatro-glow-blue);
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+    .cert-card:hover {
+        transform: translateY(-8px) rotate(1deg);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 25px var(--balatro-glow-gold);
+        border-color: var(--balatro-diamond);
+    }
+
+.cert-icon {
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 12px var(--balatro-glow-blue));
+    font-size: 48px;
+}
+
+.cert-title {
+    color: var(--balatro-diamond);
+    font-size: 11px;
+    margin-bottom: 10px;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.cert-issuer {
+    color: var(--balatro-cyan);
+    font-size: 9px;
+    margin-bottom: 8px;
+}
+
+.cert-date {
+    color: var(--balatro-pink);
+    font-size: 8px;
+    margin-bottom: 15px;
+}
+
+.verify-link {
+    color: var(--balatro-orange);
+    font-size: 9px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-bottom: 1px dotted var(--balatro-orange);
+}
+
+    .verify-link:hover {
+        color: var(--balatro-diamond);
+        border-bottom-color: var(--balatro-diamond);
+    }
+
+/* Awards */
+.awards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.award-item {
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border: 3px solid var(--balatro-red);
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 15px var(--balatro-glow-red);
+}
+
+    .award-item:hover {
+        transform: translateX(8px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 25px var(--balatro-glow-red);
+    }
+
+.award-icon {
+    font-size: 42px;
+    filter: drop-shadow(0 0 12px var(--balatro-glow-gold));
+}
+
+.award-content {
+    flex: 1;
+}
+
+.award-title {
+    color: var(--balatro-diamond);
+    font-size: 13px;
+    margin-bottom: 12px;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.award-desc {
+    color: var(--balatro-white);
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-family: 'Courier New', monospace;
+}
+
+.award-badge {
+    background: rgba(211, 47, 47, 0.2);
+    border: 2px solid var(--balatro-red);
+    color: var(--balatro-red);
+    padding: 5px 12px;
+    font-size: 8px;
+    border-radius: 4px;
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.award-links {
+    margin-top: 15px;
+}
+
+/* Publications */
+.publications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.publication-item {
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border: 3px solid var(--balatro-cyan);
+    border-radius: 12px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 15px var(--balatro-glow-blue);
+}
+
+    .publication-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 25px var(--balatro-glow-blue);
+    }
+
+.pub-title {
+    color: var(--balatro-diamond);
+    font-size: 11px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.pub-venue {
+    color: var(--balatro-pink);
+    font-size: 9px;
+    margin-bottom: 8px;
+}
+
+.pub-authors {
+    color: var(--balatro-cyan);
+    font-size: 8px;
+    margin-bottom: 12px;
+    font-family: 'Courier New', monospace;
+}
+
+.pub-link {
+    color: var(--balatro-cyan);
+    font-size: 9px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-bottom: 1px dotted var(--balatro-cyan);
+}
+
+    .pub-link:hover {
+        color: var(--balatro-orange);
+        border-bottom-color: var(--balatro-orange);
+    }
+
+/* =================================================================
+   FORMS - BALATRO TERMINAL STYLE
+   ================================================================= */
+.pixel-form {
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border: 4px solid var(--balatro-cyan);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 20px var(--balatro-glow-blue);
+    position: relative;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.terminal-label {
+    display: block;
+    color: var(--balatro-diamond);
+    font-size: 10px;
+    font-family: 'Press Start 2P', monospace;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+    .terminal-label::before {
+        content: "> ";
+        color: var(--balatro-red);
+    }
+
+.pixel-input {
+    width: 100%;
+    background: var(--balatro-black);
+    border: 2px solid var(--balatro-blue);
+    color: var(--balatro-cyan);
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+    .pixel-input:focus {
+        border-color: var(--balatro-diamond);
+        box-shadow: 0 0 15px var(--balatro-glow-gold);
+        background: var(--balatro-bg-dark);
+    }
+
+    .pixel-input::placeholder {
+        color: var(--balatro-grey);
+        opacity: 0.5;
+    }
+
+    .pixel-input::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .pixel-input::-webkit-scrollbar-track {
+        background: var(--balatro-black);
+    }
+
+    .pixel-input::-webkit-scrollbar-thumb {
+        background: var(--balatro-blue);
+        border: 2px solid var(--balatro-black);
+        border-radius: 4px;
+    }
+
+/* =================================================================
+   SOCIAL LINKS
+   ================================================================= */
+.social-links-container {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.social-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border: 2px solid var(--balatro-blue);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 3px 3px 0px var(--balatro-black), 0 0 15px var(--balatro-glow-blue);
+}
+
+    .social-link-item img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        flex-shrink: 0;
+        filter: brightness(0) invert(1); /* White icons */
+    }
+
+.social-link-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--balatro-white);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.social-link-item:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, var(--balatro-red) 0%, var(--balatro-orange) 100%);
+    border-color: var(--balatro-diamond);
+    box-shadow: 4px 4px 0px var(--balatro-black), 0 0 20px var(--balatro-glow-gold);
+}
+
+    .social-link-item:hover img {
+        filter: brightness(0) invert(1) drop-shadow(0 0 5px var(--balatro-glow-gold));
+    }
+
+.social-link-item:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--balatro-black);
+}
+
+/* =================================================================
+   INTRO SECTION
+   ================================================================= */
+.intro-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .intro-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: repeating-linear-gradient( 45deg, transparent 0px, transparent 10px, rgba(255, 183, 77, 0.02) 10px, rgba(255, 183, 77, 0.02) 12px );
+        animation: backgroundMove 30s linear infinite;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+@keyframes backgroundMove {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================================================
+   FOOTER
+   ================================================================= */
+footer {
+    background: linear-gradient(135deg, var(--balatro-bg-card) 0%, var(--balatro-bg-dark) 100%);
+    border-top: 3px solid var(--balatro-diamond);
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 100px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+}
+
+    footer p {
+        font-size: 9px;
+        margin: 0;
+        color: var(--balatro-white);
+        font-family: 'Press Start 2P', monospace;
+    }
+
+    footer a {
+        color: var(--balatro-cyan);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        footer a:hover {
+            color: var(--balatro-diamond);
+            text-shadow: 0 0 10px var(--balatro-glow-gold);
+        }
+
+/* =================================================================
+   RESPONSIVE DESIGN
+   ================================================================= */
+@media (max-width: 768px) {
+    .timeline-container::before {
+        left: 20px;
+    }
+
+    .timeline-marker {
+        left: 20px;
+    }
+
+    .experience-card {
+        width: calc(100% - 60px);
+        margin-left: 60px !important;
+    }
+
+    .navbar-brand {
+        font-size: 16px;
+    }
+
+    .nav-link {
+        font-size: 9px;
+        padding: 8px 12px;
+    }
+
+    .subsection-title {
+        font-size: 18px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+}
+
+/* =================================================================
+   MISC UTILITIES
+   ================================================================= */
+.long-form {
+    min-height: 520px !important;
+    justify-content: flex-start !important;
+}
+
+.large-deck {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 30px !important;
+}
+
+.card-stats-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    text-align: left;
+    width: 100%;
+}
+
+    .card-stats-list li {
+        font-size: 10px;
+        line-height: 1.5;
+        color: var(--balatro-grey) !important;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 5px;
+        padding-left: 15px;
+        position: relative;
+        font-family: 'Courier New', monospace;
+    }
+
+        .card-stats-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--balatro-red);
+            font-weight: bold;
+        }
+
+    .card-stats-list span {
+        font-weight: 900;
+        color: var(--balatro-black) !important;
+        text-transform: uppercase;
+        font-size: 9px;
+        display: block;
+        margin-bottom: 3px;
+    }
+
+/* Reduce glitch for better readability */
+.vhs-text {
+    position: relative;
+}
+
+/* Remove excessive RGB shift */
+@keyframes rgb-shift {
+    0%, 100% {
+        text-shadow: 1px 0px 0px rgba(211, 47, 47, 0.3), -1px 0px 0px rgba(0, 172, 193, 0.3);
+    }
+
+    50% {
+        text-shadow: 1px 0px 0px rgba(211, 47, 47, 0.4), -1px 0px 0px rgba(0, 172, 193, 0.4);
+    }
+}

@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Open Source - AI/ML Engineer";
+    Layout = "_Layout";
+}
+
+<section class="opensource-section section">
+
+    <div class="title-area" style="text-align: center; margin-bottom: 50px">
+        <h1 class="vhs-text" style="font-size: 56px; color: var(--vhs-pink);">
+            COLLECTION
+        </h1>
+        <div style="background: var(--vhs-cyan); color: #000; display: inline-block; padding: 2px 15px; font-weight: bold; transform: skewX(-10deg);">
+            EXTERNAL CONTRIBUTIONS
+        </div>
+    </div>
+
+    <div class="opensource-container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+
+        <div class="github-stats-card" style="margin-bottom: 100px;">
+            <div class="stats-grid" id="github-stats">
+                <div class="stat-item">
+                    <div class="stat-label">REPOS_FOUND</div>
+                    <div class="stat-value vhs-text" id="repo-count">00</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">NETWORK_FOLLOWERS</div>
+                    <div class="stat-value vhs-text" id="follower-count">00</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">TOTAL_SCORE</div>
+                    <div class="stat-value vhs-text" id="total-stars">00</div>
+                </div>
+            </div>
+            <div style="text-align: center; padding: 20px 0;">
+                <a href="https://github.com/sujalgawas" class="pixel-button" target="_blank">[ OPEN_TERMINAL ]</a>
+            </div>
+        </div>
+
+        <div style="width: 100%; height: 2px; background: repeating-linear-gradient(90deg, var(--vhs-cyan), var(--vhs-cyan) 10px, transparent 10px, transparent 20px); opacity: 0.3; margin-bottom: 60px;"></div>
+
+        <div class="contributions-grid" id="repo-grid">
+            <div class="vhs-text" style="grid-column: 1/-1; text-align: center; padding: 100px; opacity: 0.5;">
+                SCANNING GITHUB FOR PATCHES...
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/github-api.js"></script>
+}

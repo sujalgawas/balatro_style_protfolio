@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Sujal - AI/ML Engineer";
+    Layout = "_Layout";
+}
+
+<section id="intro" class="section intro-section">
+    <div class="intro-container" style="position: relative; z-index: 10;">
+
+        <div class="title-card" style="margin-top: 15vh;">
+            <h1 class="vhs-text rgb-shift" style="font-size: clamp(60px, 10vw, 120px); text-align: center; margin-bottom: 0;">
+                SUJAL GAWAS
+            </h1>
+            <div style="background: var(--vhs-pink); color: white; display: inline-block; padding: 5px 20px; transform: rotate(-2deg); margin-left: 50%; translate: -50% 0;">
+                <h2 style="margin: 0; font-size: 18px; letter-spacing: 4px;">AI/ML ENGINEER</h2>
+            </div>
+        </div>
+
+        <div class="button-container" style="text-align: center; margin-top: 100px;">
+            <button class="pixel-button" onclick="location.href='/Home/Contact'">
+                [ SELECT START ]
+            </button>
+            <button class="pixel-button" onclick="downloadResume()" style="margin-left: 20px;">
+                [ VIEW STATS ]
+            </button>
+        </div>
+
+        <div class="scroll-indicator" style="text-align: center; margin-top: 15vh;">
+            <div class="blink-text" style="color: var(--vhs-yellow); font-family: monospace;">
+                -- INSERT COIN --
+            </div>
+
+            <div class="social-links-container">
+                <a href="https://github.com/sujalgawas" target="_blank" class="social-link-item">
+                    <img src="https://cdn.simpleicons.org/github/black" alt="GitHub">
+                    <span class="social-link-text">GITHUB</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/sujal-gawas-570b79260/" target="_blank" class="social-link-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Linkedin_circle_black-512.png?20190209090242" alt="LinkedIn">
+                    <span class="social-link-text">LINKEDIN</span>
+                </a>
+
+                <a href="https://leetcode.com/u/sujal10/" target="_blank" class="social-link-item">
+                    <img src="https://cdn.simpleicons.org/leetcode/black" alt="LeetCode">
+                    <span class="social-link-text">LEETCODE</span>
+                </a>
+
+                <a href="mailto:sujalgawas18@gmail.com" class="social-link-item">
+                    <img src="https://cdn.simpleicons.org/gmail/black" alt="Email">
+                    <span class="social-link-text">EMAIL</span>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1j2AnzXnN58a0RLnOZHnu9W_WgF2oW3NA/view?usp=sharing" target="_blank" class="social-link-item">
+                    <img src="https://cdn-icons-png.freepik.com/512/4822/4822907.png?ga=GA1.1.1023261100.1671626171" alt="Resume">
+                    <span class="social-link-text">RESUME</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+@section Scripts {
+    <script src="~/js/vhs-effects.js"></script>
+    <script src="~/js/balatro-cards.js"></script>
+    <script>
+        function downloadResume() {
+            window.location.href = 'https://drive.google.com/file/d/1j2AnzXnN58a0RLnOZHnu9W_WgF2oW3NA/view?usp=sharing';
+        }
+    </script>
+}

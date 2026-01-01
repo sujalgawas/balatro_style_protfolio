@@ -1,0 +1,80 @@
+﻿<section class="contact-section section">
+    <div class="contact-container" style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
+
+        <div class="terminal-header">
+            <h2 class="section-title vhs-text" style="text-align: center; font-size: 42px; margin-bottom: 10px;">
+                ESTABLISH LINK
+            </h2>
+            <p style="text-align: center; color: var(--vhs-cyan); font-size: 10px; margin-bottom: 40px; letter-spacing: 2px;">
+                [ ENCRYPTED CHANNEL: ACTIVE ]
+            </p>
+        </div>
+
+        <form id="contactForm" class="pixel-form">
+            <div class="form-group">
+                <label for="name" class="terminal-label">NAME_ID:</label>
+                <input type="text" id="name" name="Name" class="pixel-input" placeholder="ENTER IDENTIFIER..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="terminal-label">EMAIL_PATH:</label>
+                <input type="email" id="email" name="Email" class="pixel-input" placeholder="USER@NETWORK.EXE" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message" class="terminal-label">TRANS_DATA:</label>
+                <textarea id="message" name="Message" class="pixel-input" rows="5" placeholder="WRITE DATA PACKET..." required></textarea>
+            </div>
+
+            <div class="button-wrapper" style="text-align: center; margin-top: 30px;">
+                <button type="submit" id="submitBtn" class="pixel-button" style="width: 100%;">
+                    [ EXECUTE SEND ]
+                </button>
+            </div>
+
+            <div id="formResult" class="form-result vhs-text" style="text-align: center; margin-top: 20px; font-size: 14px;"></div>
+        </form>
+    </div>
+</section>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const resultDiv = document.getElementById('formResult');
+
+        // Visual "Processing" state
+        btn.innerHTML = '[ UPLOADING... ]';
+        btn.style.opacity = '0.5';
+        btn.disabled = true;
+
+        const formData = {
+            Name: document.getElementById('name').value,
+            Email: document.getElementById('email').value,
+            Message: document.getElementById('message').value
+        };
+
+        try {
+            const response = await fetch('/Contact/Submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                resultDiv.innerHTML = '<span style="color: #00ff00;">LINK ESTABLISHED. MESSAGE SENT.</span>';
+                this.reset();
+            } else {
+                resultDiv.innerHTML = '<span style="color: #ff0000;">CRITICAL ERROR: UPLOAD FAILED.</span>';
+            }
+        } catch (err) {
+            resultDiv.innerHTML = '<span style="color: #ff0000;">NETWORK TIMEOUT.</span>';
+        } finally {
+            btn.innerHTML = '[ EXECUTE SEND ]';
+            btn.style.opacity = '1';
+            btn.disabled = false;
+        }
+    });
+</script>
